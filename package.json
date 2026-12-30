@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "dependencies": {
+    "@zxing/browser": "0.2.1",
+    "@zxing/library": "0.23.0",
+    "nodemailer": "10.6.7",
+    "pg": "^8.23.1"
+  }
+}

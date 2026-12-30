@@ -1,0 +1,11 @@
+khata.sqlite*
+.env
+node_modules/
+zoho/
+Nexora-Zoho.zip
+github/
+Nexora-GitHub.zip
+.env.*
+!.env.example
+.vscode/
+*.sqlite*

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26223f">
+<link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="pos.css">
+<title>Nexora · Workspace</title><link rel="manifest" href="/app.webmanifest">
+</head>
+<body class="desk">
+<p id="loading" role="status">Opening your workspace…</p>
+<div id="workspace" hidden>
+<header class="bar">
+  <a class="brand" href="#overview" aria-label="Nexora overview"><img src="brand.svg#light" alt="Nexora"></a>
+  <a id="appsLink" href="#apps"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M0 0h4v4H0zm6 0h4v4H6zm6 0h4v4h-4zM0 6h4v4H0zm6 0h4v4H6zm6 0h4v4h-4zM0 12h4v4H0zm6 0h4v4H6zm6 0h4v4h-4z"/></svg> Apps</a>
+  <nav id="quick" aria-label="Quick links"><a href="#overview">Overview</a><a href="#college">College</a><a href="#leads">CRM</a><a href="#billing">Invoicing</a><a href="#products">Inventory</a><a href="#reports">Reports</a></nav>
+  <a href="#company" id="settings" hidden>Company Admin</a>
+  <button id="logout" class="light" hidden>Sign out</button>
+  <a id="exit" class="light" href="/home" hidden>Home</a>
+</header>
+<div id="sample" hidden>Preview only · Changes aren’t saved. <a href="/signup">Create workspace →</a></div>
+<main>
+  <div class="heading">
+    <div><p id="mode"></p><h1 id="pageTitle">Applications</h1></div>
+    <div id="companyMark" aria-hidden="true" dir="auto"></div>
+    <div id="actions"></div>
+  </div>
+  <div id="summary" class="metrics"></div>
+  <div class="toolbar" id="toolbar">
+    <div id="tabs" class="tabs"></div>
+    <label id="searchbox"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="filter" type="search" aria-label="Search" placeholder="Search apps…"><kbd>/</kbd></label>
+  </div>
+  <div id="content"></div>
+</main>
+<footer class="credits"><a href="/resources/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a><a href="/resources/privacy" target="_blank" rel="noopener">Privacy</a><a href="/resources/support" target="_blank" rel="noopener">Customer support</a><span>© 2026 Nexora by Scratchly. All rights reserved.</span><span>Powered by Scratchly</span></footer>
+<dialog id="editor" aria-labelledby="formTitle"><div class="dialog-head"><h2 id="formTitle"></h2><button type="button" id="close" class="plain" aria-label="Close">×</button></div><div id="formBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</div>
+<script src="apps.js"></script>
+<script src="documents.js"></script>
+<script src="ledger.js"></script>
+<script src="dashboard.js"></script>
+<script src="demo.js"></script>
+<script src="pos.js"></script>
+<script src="college.js"></script>
+<script src="staff.js"></script>
+<script src="toolkit.js"></script>
+<script src="workspace.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora · Sign in</title>
+<link rel="stylesheet" href="/app.css"><link rel="icon" href="/icon-192.png">
+<style>
+body{min-height:100svh;display:flex;flex-direction:column;margin:0;background:radial-gradient(ellipse at 85% 0,#fff5dc88,transparent 45%),radial-gradient(ellipse at 15% 65%,#d8e5ff,transparent 54%),#f5f7fb;color:#102545;--violet:#284d92;--purple:#183664;--line:#dce3ee;--muted:#61718a}
+header,main,.credits{width:min(92%,960px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:17px 0;margin-block:0}
+header a:not(.brand),.switch,#editApps{font-size:13px;font-weight:600}
+header .brand img{width:134px}
+main{display:grid;grid-template-columns:44% 56%;background:white;border:1px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 22px 64px #10254516,0 3px 10px #10254508}
+.art{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(154deg,#081c3c,#204a79);padding:clamp(25px,3.5vw,46px);color:white}
+.art svg{position:absolute;bottom:0;left:0;width:100%;z-index:-1;max-height:65%}
+.art p{margin:0 0 17px;display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.18em;font-size:11px;color:#f3ce8e}
+.art p:before{content:"";width:28px;height:2px;background:#e2ae5c}
+.art h2{font-size:clamp(32px,3.5vw,46px);font-weight:650;letter-spacing:-.05em;line-height:1.1;margin:0}
+.art em{font:italic 1.1em Georgia;color:#ffda98}
+.entry{width:min(100%,480px);align-self:center;margin:auto;padding:30px 38px;font-size:14px;min-width:0}
+h1{font-size:30px;letter-spacing:-1.1px;margin:0 0 5px}
+.type{font-size:10px;letter-spacing:1.5px;font-weight:700;color:#506483;text-transform:uppercase;margin-bottom:7px}
+#authHelp{margin:0 0 17px;font-size:13px}
+#methods{display:flex;gap:3px;background:#eef2f8;border-radius:12px;padding:4px;margin-bottom:16px}
+#methods button{background:none;color:#5c6e89;flex:1;padding:8px 3px;font-size:13px;border-radius:9px;white-space:nowrap}
+#methods [aria-pressed=true]{background:white;color:#112c53;box-shadow:0 2px 5px #1c37511c}
+.entry label{font-size:13px;font-weight:600}
+.entry input:not([type=checkbox]){height:42px;margin:5px 0 13px;border:1px solid #cfd8e6;background:#fbfcff;padding:9px 12px;font-size:14px}
+.entry input:focus{outline:3px solid #dbe8ff;border-color:#5274ac}
+.entry form>button:not(.switch),#googleLogin{width:100%;min-height:42px}
+.entry form>button:not(.switch){background:linear-gradient(105deg,#102647,#23477e);box-shadow:0 4px 10px #19385c20}
+.entry form>button:not(.switch):hover{background:#18335e}
+.pass{position:relative}.entry #password{padding-right:65px}
+#reveal{position:absolute;top:11px;right:9px}
+#recovery{float:right;padding:0;line-height:19px}
+#googleLogin{background:white;color:var(--ink);border:1px solid var(--line);font-size:14px}
+#googleLogin:hover{background:#f3f6fb}
+.divider{display:none}
+.divider:has(+ #googleLogin:not([hidden])){display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted);margin:12px 0}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
+.switchLine,.alt{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
+.switchLine .switch{padding:2px}
+.alt{margin-top:7px}.alt a{font-weight:650}
+#accessHint{display:none}
+#notice,#resetStatus,#phoneLogin small,#mailStatus,.retry-time{display:block;font-size:13px;margin:9px 0 0}
+#notice{color:#b13037}
+#notice:empty,#resetStatus:empty,#mailStatus:empty,.retry-time:empty{display:none}
+#back,#editApps{display:inline-flex;padding:0;margin-bottom:12px}
+#consent{display:flex;gap:9px;margin:0 0 15px;font-size:12px;font-weight:450;color:#516079;cursor:pointer}
+#terms{width:16px;height:16px;flex:none;margin:1px 0 0;accent-color:var(--violet)}
+#consent a{text-decoration:underline}
+footer.credits{font-size:12px;gap:6px 15px;padding:18px 0 25px;margin-block:0;border:none}
+@media(max-width:780px){
+  .art{display:none}main{display:block;max-width:450px}.entry{padding:24px}
+  header,footer.credits{max-width:450px}header{padding-block:14px}
+  footer.credits{padding-bottom:68px}
+}
+@media(max-height:760px){.entry{padding-block:20px}header{padding-block:10px}footer.credits{padding-top:12px}.art{padding-top:30px}}
+@media(max-width:430px){.entry{padding:21px 17px}.entry input:not([type=checkbox]){font-size:16px}h1{font-size:26px}main{border-radius:18px}}
+.form-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.field-error{display:block;color:#a12532;font-size:13px;line-height:1.4;margin:-10px 0 14px}
+.field-error:empty{display:none}
+#credentials input[aria-invalid=true]{border-color:#bd3546;background:#fffafa}
+#credentials input[aria-invalid=true]:focus{outline-color:#f9dfe4}
+#consent:has([aria-invalid=true]){border-color:#bd3546}
+.art{min-height:465px}
+#recover{margin-bottom:15px}
+</style>
+<header><a class="brand" href="/home"><img src="/brand.svg" alt="Nexora"></a><a href="/explore#apps">Explore apps ↗</a></header>
+<main>
+<aside class="art" aria-hidden="true">
+<p>NEXORA</p><h2>One workspace.<br><em>Your whole team.</em></h2>
+<svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMax slice" fill="none">
+<defs><linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ffe4aa"/><stop offset="1" stop-color="#e39a50"/></linearGradient>
+<pattern id="lights" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M3 4h4v5H3z" fill="#acc7e8" opacity=".42"/></pattern></defs>
+<g stroke="#a7cbff" opacity=".19"><circle cx="295" cy="144" r="126"/><circle cx="295" cy="144" r="154"/><circle cx="295" cy="144" r="183"/></g>
+<circle cx="295" cy="144" r="82" fill="url(#dawn)"/>
+<path fill="#5279a0" d="M0 158L92 114l52 34 65-23 93 64 118-71v202H0Z"/>
+<path fill="#2e5786" d="M0 135l78 43 49-16 77 40 84-48 57 23 75-52v195H0Z"/>
+<path fill="#0e2a50" d="M0 114l95-48 50 25v119l48-22 54 26v106H0Z"/>
+<path fill="#416c99" d="M95 66l50 25v119l-50 25z"/><path fill="url(#lights)" d="M0 119l90-44v195H0z"/>
+<path fill="#163961" d="M214 320V158l57-32 46 28v166Z"/><path fill="#0c2343" d="M271 126l46 28v166h-46z"/>
+<path fill="url(#lights)" d="M219 165l45-25v144h-45z"/>
+<path fill="#0a1d3a" d="M0 212l58-24 59 36 77-26 72 43 154-80v159H0Z"/>
+<path stroke="#edbb76" stroke-width="2" d="M0 276l119-53 76 44 225-110M95 67v104M271 127v71"/>
+<path fill="#193d64" d="M63 320l115-57 74 39 168-82v100Z"/>
+<path stroke="#7195b7" d="M0 310l109-51 84 42 227-110M220 320l200-98"/>
+</svg></aside>
+<div class="entry"><p class="type" id="type">Company workspace</p><h1 id="authTitle">Welcome back</h1><p class="muted" id="authHelp">Sign in to your workspace.</p>
+<button id="back" class="switch" type="button" hidden>← Back to sign in</button>
+<div id="methods" role="group" aria-label="Sign-in method">
+<button type="button" data-form="credentials" aria-pressed="true">Password</button>
+<button type="button" data-form="mailLogin" data-method="email" hidden aria-pressed="false">Email code</button>
+<button type="button" data-form="phoneLogin" data-method="sms" hidden aria-pressed="false">SMS</button>
+</div>
+<form id="credentials"><label id="businessLabel" hidden>Company / shop name<input name="business" placeholder="Name printed on your bills" maxlength="100" autocomplete="organization"></label>
+<label>Email address<input type="email" name="email" placeholder="name@company.com" autocomplete="username" required></label>
+<button id="recovery" type="button" class="switch">Forgot password?</button><label for="password">Password</label>
+<div class="pass"><input id="password" type="password" name="password" maxlength="256" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="switch" id="reveal" aria-controls="password">Show</button></div>
+<label id="consent" hidden><input id="terms" type="checkbox" form="credentials"><span>I agree to the <a href="/resources/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> and have read the <a href="/resources/privacy" target="_blank" rel="noopener">Privacy notice</a>.</span></label>
+<label class="form-trap" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<button id="submitAuth" value="login">Sign in</button></form>
+<form id="recover" hidden><label>Account email<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
+<div hidden id="recoverFields"><label>6-digit code<input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"></label>
+<label>New password<input type="password" name="password" minlength="10" maxlength="256" autocomplete="new-password"></label></div>
+<button>Send reset code</button><button type="button" class="switch" hidden id="retryReset">Request another code</button>
+<p role="status" id="resetStatus"></p></form>
+<form id="mailLogin" hidden>
+<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label hidden id="mailLabel">6-digit OTP<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
+<button id="mailSubmit">Send code</button>
+<button type="button" hidden id="mailAgain">Resend code</button>
+<small role="status" id="mailStatus">A new email creates a separate workspace.</small>
+</form>
+<form id="phoneLogin" hidden><label>Mobile number with country code<input name="phone" type="tel" placeholder="+919876543210" autocomplete="tel" required></label><label id="otpLabel" hidden>SMS code<input name="code" inputmode="numeric" autocomplete="one-time-code"></label><button>Send code</button><button type="button" id="resend" hidden>Resend code</button><small>A new number creates a separate workspace.</small></form>
+<div class="divider">or</div>
+<button id="googleLogin" type="button" data-method="google" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#4285f4" stroke-width="3.6" stroke-dasharray="45 6" transform="rotate(4 10 10)"/><path d="M4 5Q10-1 15 4" stroke="#ea4335" stroke-width="3.6" fill="none"/><path d="M4 5Q0 10 4 15" stroke="#fbbc05" stroke-width="3.6" fill="none"/><path d="M4 15Q10 21 16 15" stroke="#34a853" stroke-width="3.6" fill="none"/><path d="M10 10H20" stroke="#4285f4" stroke-width="3.6"/></svg>Continue with Google</button>
+<p id="notice" role="status"></p>
+<p class="switchLine"><span id="switchHint">New to Nexora?</span> <button class="switch" id="switchAuth">Create account</button></p>
+<p class="alt"><a id="alternate" href="/login?staff=1">Staff Login →</a><small id="accessHint">Use the account provided by your company.</small></p>
+</div></main><footer class="credits"><a href="/resources/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a><a href="/resources/privacy" target="_blank" rel="noopener">Privacy</a><a href="/resources/support" target="_blank" rel="noopener">Customer support</a><span>© 2026 Nexora by Scratchly. All rights reserved.</span><span>Powered by Scratchly</span></footer>
+<script>
+const params=new URLSearchParams(location.search);
+const el=id=>document.getElementById(id);
+const countdowns=new Map();
+function countdown(button,seconds){
+  if(!button||!Number.isFinite(seconds)||seconds<=0)return;
+  const end=Date.now()+seconds*1000;
+  clearInterval(countdowns.get(button));
+  let hint=button.nextElementSibling;
+  if(!hint?.classList.contains('retry-time')){
+    hint=document.createElement('small');hint.className='retry-time';button.after(hint);
+  }
+  function update(){
+    const left=Math.max(0,Math.ceil((end-Date.now())/1000));
+    button.disabled=!!left;
+    hint.textContent=left?'Try again in '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'';
+    if(!left){clearInterval(countdowns.get(button));countdowns.delete(button)}
+  }
+  countdowns.set(button,setInterval(update,500));update();
+}
+async function api(path,body){
+  const response=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .catch(()=>{throw new Error('Unable to connect. Check your network and try again.')});
+  const result=await response.json();
+  const seconds=Number(response.headers.get('Retry-After')||result.retryAfter);
+  if(seconds>0){
+    const buttons={'/auth/reset/send':recovery.querySelector('button'),'/auth/reset/check':recoverButton,
+      '/auth/email/send':submitMail,'/auth/email/check':submitMail,'/auth/google':el('googleLogin'),
+      '/login':el('submitAuth'),'/signup':el('submitAuth'),'/auth/otp/send':phoneForm.querySelector('button'),'/auth/otp/check':phoneForm.querySelector('button')};
+    const resend={'/auth/reset/send':el('retryReset'),'/auth/email/send':again,'/auth/otp/send':el('resend')}[path];
+    setTimeout(()=>countdown(resend&&!resend.hidden?resend:buttons[path],seconds),0);
+  }
+  if(!response.ok)throw Object.assign(new Error(result.error),{status:response.status});
+  return result;
+}
+const terms=el('terms');
+const recovery=el('recover'),recoverButton=recovery.querySelector('button');
+function resetStep(verify){
+  el('recoverFields').hidden=el('retryReset').hidden=!verify;
+  recovery.elements.email.readOnly=verify;
+  for(const i of el('recoverFields').querySelectorAll('input')){i.disabled=!verify;i.required=verify;i.value=''}
+  recoverButton.textContent=verify?'Reset password':'Send reset code';
+}
+resetStep(false);
+el('retryReset').onclick=()=>{resetStep(false);el('resetStatus').textContent=''};
+recovery.onsubmit=async e=>{
+  e.preventDefault();recoverButton.disabled=true;
+  const verify=!el('recoverFields').hidden;
+  try{
+    await api('/auth/reset/'+(verify?'check':'send'),Object.fromEntries(new FormData(recovery)));
+    resetStep(!verify);
+    el('resetStatus').textContent=verify?'Password updated. Sign in again.':'If this account exists, check your inbox or spam folder. The code expires in five minutes.';
+  }catch(error){el('resetStatus').textContent=error.status===503?'Email recovery is not configured. Contact support.':error.message}
+  finally{recoverButton.disabled=false}
+};
+const credentials=el('credentials');
+const controls=credentials.elements;
+const validators=[
+  [controls.business,'business',el('businessLabel'),input=>!input.required?'':!input.value.trim()?'Enter your company or shop name.':/[<>]/.test(input.value)?'Remove angle brackets from the name.':''],
+  [controls.email,'email',controls.email.parentElement,input=>!input.value?'Enter your email address.':
+    input.validity.typeMismatch||!/^\S+@[^@\s]+\.[^@\s]+$/.test(input.value)?'Enter a valid email, such as name@company.com.':''],
+  [controls.password,'password',controls.password.parentElement,input=>!input.value?'Enter your password.':
+    input.minLength===10&&(input.value.length<10||!input.value.trim())?'Use at least 10 characters, not just spaces.':''],
+  [terms,'terms',el('consent'),input=>input.required&&!input.checked?'Tick the box to accept the terms before creating your account.':'']
+];
+controls.email.maxLength=254;
+const checks=validators.map(([input,key,anchor,validate])=>{
+  const message=document.createElement('small');
+  message.id=key+'Error';message.className='field-error';message.setAttribute('aria-live','polite');
+  input.setAttribute('aria-describedby',message.id);anchor.after(message);
+  function check(show){
+    const reason=validate(input);
+    input.setCustomValidity(reason);
+    message.textContent=show?reason:'';
+    if(show&&reason)input.setAttribute('aria-invalid','true');
+    else input.removeAttribute('aria-invalid');
+  }
+  input.addEventListener('invalid',()=>check(true));
+  input.addEventListener('input',()=>check(!!message.textContent));
+  input.addEventListener('change',()=>check(!!message.textContent));
+  return show=>{if(show)check(true);else{input.setCustomValidity('');message.textContent='';input.removeAttribute('aria-invalid')}};
+});
+el('submitAuth').addEventListener('click',()=>checks.forEach(check=>check(true)));
+const acceptance=()=>terms.required&&terms.checked?'v1':null;
+const signinError=new URLSearchParams(location.search).get('signin');
+if(signinError)el('notice').textContent=signinError==='existing'?'This email is registered. Sign in with your original method.':'Google sign-in failed. Please try again.';
+el('googleLogin').onclick=async()=>{
+  if(!terms.reportValidity())return;
+  try{location.assign((await api('/auth/google',{terms:acceptance(),origin:location.origin})).url)}catch(e){el('notice').textContent=e.message}
+};
+const mail=el('mailLogin'),fields=mail.elements,again=el('mailAgain'),submitMail=el('mailSubmit');
+fields.email.oninput=()=>{
+  el('mailLabel').hidden=again.hidden=true;
+  fields.code.required=false;fields.code.value='';
+  submitMail.textContent='Send code';el('mailStatus').textContent='';
+};
+async function mailAction(send){
+  if(submitMail.disabled||!terms.reportValidity())return;
+  fields.email.readOnly=submitMail.disabled=again.disabled=true;
+  el('mailStatus').textContent=send?'Sending code…':'Verifying…';
+  try{
+    const email=fields.email.value.trim();
+    if(!send){
+      await api('/auth/email/check',{email,code:fields.code.value,terms:acceptance()});
+      location.replace('/');return;
+    }
+    await api('/auth/email/send',{email});
+    el('mailLabel').hidden=again.hidden=false;
+    fields.code.required=true;fields.code.value='';fields.code.focus();
+    submitMail.textContent='Verify and sign in';
+    el('mailStatus').textContent='Check your inbox or spam folder. Your code expires in 5 minutes.';
+  }catch(e){el('mailStatus').textContent=e.message}
+  finally{fields.email.readOnly=submitMail.disabled=again.disabled=false}
+}
+mail.onsubmit=e=>{e.preventDefault();mailAction(el('mailLabel').hidden)};
+again.onclick=()=>mailAction(true);
+const phoneForm=el('phoneLogin');
+function resetOtp(){el('otpLabel').hidden=true;el('resend').hidden=true;phoneForm.elements.code.value='';phoneForm.elements.code.required=false;phoneForm.querySelector('button').textContent='Send code'}
+phoneForm.elements.phone.oninput=resetOtp;
+async function sendOtp(){
+  await api('/auth/otp/send',{phone:phoneForm.elements.phone.value.trim()});
+  el('otpLabel').hidden=false;el('resend').hidden=false;phoneForm.elements.code.required=true;
+  phoneForm.querySelector('button').textContent='Verify and sign in';el('notice').textContent='Check your phone for the code.';phoneForm.elements.code.focus();
+}
+el('resend').onclick=()=>sendOtp().catch(e=>el('notice').textContent=e.message);
+phoneForm.onsubmit=async e=>{
+  e.preventDefault();
+  if(!terms.reportValidity())return;
+  try{if(el('otpLabel').hidden)await sendOtp();else{await api('/auth/otp/check',{phone:phoneForm.elements.phone.value.trim(),code:phoneForm.elements.code.value.trim(),terms:acceptance()});location.replace('/')}}catch(error){el('notice').textContent=error.message}
+};
+el('reveal').onclick=()=>{
+  const input=el('password');
+  input.type=input.type==='password'?'text':'password';
+  el('reveal').textContent=input.type==='password'?'Show':'Hide';
+};
+function setAuthMode(signup){
+  const fields=el('credentials').elements;
+  el('submitAuth').value=signup?'signup':'login';
+  el('submitAuth').textContent=signup?'Create account →':'Sign in →';
+  el('authTitle').textContent=signup?'Create your workspace':'Welcome back';
+  const picks=sessionStorage.getItem('signupApps');
+  let edit=el('editApps');
+  if(!edit){
+    edit=document.createElement('a');edit.id='editApps';edit.href='/home#choose';
+    el('authHelp').after(edit);
+  }
+  edit.hidden=!signup;
+  edit.textContent=picks?picks.split(',').length+' selected · Change apps →':'Choose apps →';
+  el('authHelp').textContent=signup?'Enter your business details to get started.':'Sign in to your workspace.';
+  el('consent').hidden=!signup;terms.required=signup;terms.checked=false;
+  el('businessLabel').hidden=!signup;fields.business.required=signup;
+  el('recovery').hidden=signup;
+  fields.password.minLength=signup?10:1;fields.password.value='';
+  fields.password.type='password';el('reveal').textContent='Show';
+  fields.password.placeholder=signup?'At least 10 characters':'Enter your password';
+  if(credentials.hidden)chooseMethod('credentials');
+  fields.password.autocomplete=signup?'new-password':'current-password';
+  checks.forEach(check=>check(false));
+  el('switchHint').textContent=signup?'Already registered?':'New to Nexora?';
+  el('switchAuth').textContent=signup?'Sign in':'Create account';
+  el('notice').textContent='';
+  (signup?fields.business:fields.email.value?fields.password:fields.email).focus();
+}
+el('switchAuth').onclick=()=>setAuthMode(el('submitAuth').value==='login');
+el('credentials').onsubmit=async e=>{
+  e.preventDefault();const fields=e.target.elements;
+  checks.forEach(check=>check(true));
+  if(!credentials.reportValidity())return;
+  const action=el('submitAuth').value;
+  try{
+    el('switchAuth').disabled=el('submitAuth').disabled=true;el('notice').textContent='';
+    const launchApps=action==='signup'?sessionStorage.getItem('signupApps')?.split(','):undefined;
+    const result=await api('/'+action,{email:fields.email.value,password:fields.password.value,name:fields.business.value,terms:acceptance(),website:fields.website.value,launchApps});
+    sessionStorage.removeItem('signupApps');
+    e.target.reset();location.replace(params.has('company')?'/company':result.redirect);
+  }catch(error){
+    if(action==='signup'&&error.status===409)setAuthMode(false);
+    el('notice').textContent=error.message;
+  }finally{el('switchAuth').disabled=el('submitAuth').disabled=false}
+};
+if(params.has('staff')){
+  document.title='Nexora · Staff Login';
+  el('type').textContent='Team workspace';
+  el('authTitle').textContent='Staff Login';
+  el('authHelp').textContent='Enter the email and password provided by your company admin.';
+  el('alternate').href='/login';el('alternate').textContent='Company Sign-In →';
+  el('accessHint').textContent='For business owners and company admins.';
+  for(const section of document.querySelectorAll('.switchLine,[data-method]'))section.hidden=true;
+}else if(params.has('company')){
+  document.title='Nexora · Company Admin';
+  el('authTitle').textContent='Company Admin';
+  el('authHelp').textContent='Sign in as the company owner to manage your workspace.';
+}else if(params.has('signup')){
+  document.title='Nexora · Create company';
+  setAuthMode(true);
+  el('authHelp').textContent='Create your company workspace as an administrator. You can add staff and customers later.';
+  if(params.has('terms'))el('notice').textContent='New account: accept the terms, then continue with Google.';
+}
+const methods=el('methods'),back=el('back');
+function chooseMethod(id){
+  const reset=id==='recover';
+  const previous=document.querySelector('.entry form:not([hidden]) input[type=email]');
+  const current=el(id);
+  for(const f of document.querySelectorAll('.entry form'))f.hidden=f!==current;
+  for(const b of methods.children)b.setAttribute('aria-pressed',String(b.dataset.form===id));
+  const next=current.querySelector('input[type=email]');
+  if(next&&!next.readOnly&&previous&&previous!==next)next.value=previous.value;
+  methods.hidden=reset||methods.querySelectorAll('button:not([hidden])').length<2;
+  back.hidden=!reset;
+  if(reset){
+    el('authTitle').textContent='Reset password';
+    el('authHelp').textContent='We’ll send a verification code to your account email.';
+  }else if(el('authTitle').textContent==='Reset password'){
+    el('authTitle').textContent=params.has('staff')?'Staff Login':params.has('company')?'Company Admin':'Welcome back';
+    el('authHelp').textContent='Sign in to your workspace.';
+  }
+  const signup=el('submitAuth').value==='signup';
+  el('googleLogin').hidden=reset||!googleEnabled;
+  document.querySelector('.switchLine').hidden=reset||params.has('staff');
+  if(!reset){
+    const submit=current.querySelector('button:not(.switch)');
+    const parent=id==='credentials'?credentials:current.parentElement;
+    if(parent===credentials)submit.before(el('consent'),el('termsError'));
+    else current.before(el('consent'),el('termsError'));
+    el('consent').hidden=!signup;
+  }
+  el('notice').textContent='';
+  current.querySelector('label:not([hidden]) input:not([readonly]):not([disabled]):not([type=checkbox])')?.focus({preventScroll:true});
+}
+const googleEnabled=!el('googleLogin').hidden;
+methods.hidden=methods.querySelectorAll('button:not([hidden])').length<2;
+for(const b of methods.children)b.onclick=()=>chooseMethod(b.dataset.form);
+el('recovery').onclick=()=>chooseMethod('recover');
+back.onclick=()=>chooseMethod('credentials');
+</script><script src="/chat.js" defer></script></html>
+
+

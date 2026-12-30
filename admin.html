@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Admin · Nexora</title>
+<link rel="stylesheet" href="/app.css"><link rel="icon" href="/icon-192.png">
+<style>
+body{background:radial-gradient(ellipse at 10% 0,#e6e8ff,transparent 55%),#f5f6fb;min-height:100vh;color:#172640}
+header,.line,.actions,nav,.logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:#0c2041;color:white;padding:16px 5%}
+.logo img{display:block;width:125px}
+.logo span{border-left:1px solid #ffffff42;padding-left:15px;font-size:13px;color:#e2e6f5}
+header button{background:#ffffff16}
+main{width:min(1100px,92%);margin:32px auto;padding-bottom:72px}
+#login{margin:8vh auto 0;max-width:450px;padding:clamp(23px,4vw,38px);display:grid;gap:18px;border-top:4px solid #d19e50}
+#login a{text-align:center;font-size:14px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,34px)}
+h2{font-size:20px}
+h3{font-size:16px}
+small,.meta{font-size:13px;color:#5c6880;display:block;margin-top:5px;overflow-wrap:anywhere}
+.eyebrow{font-weight:700;color:#6040c1;text-transform:uppercase;font-size:11px;letter-spacing:.15em}
+#login,article,.card,dialog{background:white;padding:22px;border:1px solid #e0e5f0;border-radius:17px;box-shadow:0 5px 16px #17264006;min-width:0;overflow-wrap:anywhere}
+#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.card{display:grid;text-align:left;justify-content:start;color:inherit;gap:7px}
+.card strong{font-size:30px}
+.card:first-child{background:linear-gradient(125deg,#30246a,#6446cf);color:white}
+.card:nth-child(2) strong{color:#087668}
+.card:nth-child(3) strong{color:#b35612}
+.card:hover{background:#e6e4ff;color:#30246a}
+nav{gap:5px;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{background:transparent;color:#59677e;border-bottom:3px solid transparent;border-radius:0}
+nav button:hover,nav button[aria-current=true]{background:transparent;color:#553ac4;border-color:#6041dd}
+.actions button,.actions a,article button{font-size:13px;padding:9px 12px}
+.actions select{width:auto}
+.line input,.line select,.actions select{margin:0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.filters input{flex:1 1 220px;margin:0}
+.filters select{width:auto;margin:0}
+#list,.copies{display:grid;gap:12px}
+.copies:not(:empty){margin-top:18px}
+.copies .line{padding-top:12px;border-top:1px solid var(--line)}
+.tag{display:inline-flex;font-size:12px;font-weight:650;background:#eeeafd;color:#5038b6;padding:4px 10px;border-radius:20px}
+.tag.good{color:#066751;background:#dff7ee}
+.tag.warn{color:#9e3d27;background:#ffefe6}
+.actions button.danger{color:#a33434}
+.message{white-space:pre-wrap;line-height:1.6;padding:15px;background:#f6f8fc;border-radius:10px;margin:14px 0}
+#status:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:13px 22px;background:#152342;color:white;border-radius:12px;width:max-content;max-width:92vw;z-index:5}
+dialog{width:min(92%,450px);color:inherit}
+dialog::backdrop{background:#09132c88;backdrop-filter:blur(3px)}
+dialog form{display:grid;gap:16px}
+#older{margin:16px auto}
+@media(max-width:740px){#metrics{grid-template-columns:1fr 1fr;gap:9px}.card,article{padding:15px}nav button{font-size:13px;padding:10px 7px}.logo img{width:98px}.logo span{font-size:11px}main{margin:20px auto}.actions{gap:7px}.actions button{padding:8px}.actions select{max-width:100%}}
+.editor{display:grid;gap:12px;margin-top:15px;min-width:0}
+.editor input,.editor textarea{margin:5px 0 0}
+.editor label{min-width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.stats b{font-size:26px;display:block}
+.graph{display:flex;align-items:end;gap:10px;margin-top:28px;text-align:center}
+.graph div{flex:1;min-width:0;font-size:12px}
+.graph span{display:block;margin:6px auto;border-radius:7px 7px 0 0;background:linear-gradient(#8965ff,#503cc3);max-width:55px}
+.graph small{font-size:11px}
+nav button{padding:11px 10px}
+article details{border-top:1px solid var(--line);margin-top:14px}
+article summary{color:#553ac4}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:10px 3px}.graph{gap:4px}.stats{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="logo"><a href="/home"><img src="/brand.svg#light" alt="Nexora"></a><span>Super Admin</span></div><button id="logout" hidden>Sign out</button></header>
+<main>
+<form id="login" hidden>
+<div class="eyebrow">Platform administration</div>
+<div><h1>Admin sign-in</h1><small>Manage company access, requests and backups.</small></div>
+<label>Admin email<input name="email" type="email" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button>Sign in</button><a href="/login">Company Sign-In →</a></form>
+<div id="panel" hidden>
+<div class="line"><div><h1>Platform overview</h1><small id="stamp"></small></div><button id="refresh" class="secondary">Refresh</button></div>
+<div id="metrics"></div><nav id="tabs" aria-label="Administration"></nav>
+<div class="line"><h2 id="heading"></h2><span class="meta" id="count"></span></div>
+<div class="filters"><input type="search" id="query" aria-label="Search" maxlength="120"><select id="filter" aria-label="Filter status"></select></div>
+<div id="list" aria-live="polite"></div><button class="secondary" hidden id="older">Load more requests</button>
+</div>
+<div id="status" role="status">Connecting…</div>
+<dialog id="confirm"><form id="confirmForm">
+<h2 id="confirmTitle"></h2><p id="warning"></p>
+<label><span id="confirmLabel"></span><input id="confirmEmail" required autocomplete="off"></label>
+<div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button id="proceed">Confirm</button></div>
+</form></dialog>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const tabs=['Analytics','Companies','Requests','Website','Security','Backups','Activity'];
+const states=['New','In progress','Resolved'];
+let companies=[],counts={},current='Companies',generation=0,timer,notice,authenticated=false;
+const date=value=>new Date(Number(value)).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+function make(tag,text,cls){
+  const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;
+}
+function say(text){
+  clearTimeout(notice);el('status').textContent=text;
+  if(text)notice=setTimeout(()=>el('status').textContent='',6500);
+}
+function lock(){
+  authenticated=false;generation++;companies=[];counts={};
+  el('panel').hidden=el('logout').hidden=true;el('login').hidden=false;
+  el('confirm').close();
+  for(const id of ['metrics','list','tabs'])el(id).replaceChildren();
+  el('query').value='';el('login').reset();
+}
+async function request(path,data){
+  const r=await fetch('/admin/'+path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});
+  if(r.status===401&&authenticated)lock();
+  const result=await r.json();
+  if(!r.ok)throw Error(result.error||'Request failed.');
+  return result;
+}
+async function run(handler,b){
+  if(b)b.disabled=true;
+  try{await handler()}catch(e){say(e.message||'Check your connection and try again.')}
+  finally{if(b)b.disabled=false}
+}
+function control(parent,title,value='',type='text',max=80){
+  const label=make('label',title),input=make(type==='textarea'?'textarea':'input');
+  if(type!=='textarea')input.type=type;
+  input.value=value;input.maxLength=max;label.append(input);parent.append(label);return input;
+}
+function analytics(data){
+  const grid=make('div',null,'stats');
+  for(const [title,value] of [['Active sessions',data.active.total],['Signed-in accounts',data.active.users],['24h sign-ins',data.signins[0]],['7-day sign-ins',data.signins[1]],['30-day sign-ins',data.signins[2]]]){
+    const card=make('article');card.append(make('b',value),make('small',title));grid.append(card);
+  }
+  const chart=make('article'),bars=make('div',null,'graph');
+  chart.append(make('h3','New company registrations'),make('small','Last seven days · UTC · Accounts with a recorded registration date'),bars);
+  const max=Math.max(1,...data.days.map(d=>d.total));
+  for(const d of data.days){
+    const col=make('div',d.total),bar=make('span');
+    bar.style.height=(3+120*d.total/max)+'px';
+    col.append(bar,make('small',new Date(d.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})));bars.append(col);
+  }
+  el('list').append(grid,make('small','Sign-in counts are unique emails since tracking began, not time spent online.'),chart);
+}
+function website(site){
+  const card=make('article'),editor=make('div',null,'editor');
+  card.append(make('h3','Homepage content'),make('small','Plain text only. Clear a field to restore the default. Publishing updates the homepage for everyone.'),editor);
+  const banner=control(editor,'Announcement bar',site.banner,'text',160);
+  const intro=control(editor,'Homepage description',site.intro,'textarea',240);
+  const question=control(editor,'Additional FAQ question',site.question,'text',150);
+  const answer=control(editor,'FAQ answer',site.answer,'textarea',600);
+  const link=make('a','View homepage ↗');link.href='/home';link.target='_blank';link.rel='noopener';
+  editor.append(actions(command('Publish changes',async()=>{
+    await request('site',{banner:banner.value,intro: intro.value,question:question.value,answer:answer.value});
+    say('Homepage updated.');
+  },''),link));el('list').append(card);
+}
+function command(label,handler,cls='secondary'){
+  const b=make('button',label,cls);b.type='button';b.onclick=()=>run(()=>handler(b),b);return b;
+}
+function line(...items){const n=make('div',null,'line');n.append(...items);return n}
+function actions(...items){const n=line(...items);n.className='actions';return n}
+function tag(text){return make('span',text,'tag '+(['Active','Resolved'].includes(text)?'good':['New','Suspended'].includes(text)?'warn':''))}
+function select(options,value){
+  const s=make('select');for(const name of options)s.add(new Option(name,name));s.value=value;return s;
+}
+function confirmAction(row,op,backup){
+  const d=el('confirm'),input=el('confirmEmail');
+  el('confirmTitle').textContent=op+' · '+row.name;
+  el('warning').textContent=op==='Restore'?'Replace company records with this snapshot? A safety copy is created and all sessions end. Passwords and permissions stay unchanged.':
+    op==='Suspend'?'All sessions end. Nobody in this company can sign in until you resume access.':
+    op==='Resume'?'Allow this company to sign in again.':'End all current sessions for this company. Users may sign in again.';
+  el('confirmLabel').textContent='Type '+row.email+' to confirm';
+  input.value='';input.setCustomValidity('');input.oninput=()=>input.setCustomValidity('');
+  el('proceed').textContent=op;el('cancel').onclick=()=>d.close();
+  el('confirmForm').onsubmit=e=>{
+    e.preventDefault();
+    if(input.value.trim().toLowerCase()!==row.email.toLowerCase()){input.setCustomValidity('Enter the exact company email.');input.reportValidity();return}
+    d.close();run(()=>manage(row,op,backup));
+  };
+  d.showModal();input.focus();
+}
+async function manage(row,operation,backup){
+  await request('manage',{owner:row.id,email:row.email,version:row.version,operation,backup});
+  await refresh();say(operation+' completed · '+row.name);
+}
+function company(row){
+  const card=make('article'),blocked=!!Number(row.blocked),op=blocked?'Resume':'Suspend';
+  const info=make('div');info.append(actions(make('h3',row.name),tag(blocked?'Suspended':'Active')),make('small',row.email+' · Staff: '+row.members+' · Version: '+row.version));
+  const ops=actions(),copies=make('div',null,'copies');
+  if(current==='Companies')ops.append(command(op,()=>confirmAction(row,op),blocked?'secondary':'secondary danger'),command('End sessions',()=>confirmAction(row,'Sign out')));
+  ops.append(command('Backup',()=>manage(row,'Backup')),command('Restore points ('+row.backups+')',async b=>{
+    if(copies.childElementCount){copies.replaceChildren();b.textContent='Restore points ('+row.backups+')';return}
+    const points=await request('backups?owner='+row.id);
+    b.textContent='Hide restore points';
+    copies.append(make('small',points.length?'Latest 30 workspace snapshots · Accounts and passwords are excluded.':'No snapshots yet. Use Backup to create one.'));
+    for(const p of points)copies.append(line(make('span',date(p.created)+' · v'+p.revision+' · '+p.reason),command('Restore',()=>confirmAction(row,'Restore',p.id))));
+  }));
+  card.append(line(info,ops),copies);
+  if(current==='Companies'){
+    const details=make('details'),editor=make('div',null,'editor');
+    details.append(make('summary',(row.verified?'Verified':'Unverified')+' · Staff limit: '+(row.staffLimit??'Unlimited')+' · Manage'),editor);
+    const verified=select(['Unverified','Verified'],row.verified?'Verified':'Unverified');
+    verified.setAttribute('aria-label','Verification status');editor.append(verified);
+    const cap=control(editor,'Staff login limit (blank for unlimited)',row.staffLimit??'','number');cap.min=0;cap.max=100000;
+    editor.append(make('small','A lower limit blocks new staff logins from being created. Existing accounts keep access.'),command('Save controls',async()=>{
+      if(!cap.reportValidity())return;
+      await request('manage',{operation:'Limits',owner:row.id,email:row.email,version:row.version,staffLimit:cap.value===''?null:cap.valueAsNumber,verified:verified.value==='Verified'});
+      await refresh();say('Company controls updated.');
+    },''));card.append(details);
+  }
+  return card;
+}
+function ticket(item){
+  const card=make('article'),info=make('div');
+  info.append(actions(make('h3',item.name),tag(item.status)),make('small',item.email));
+  const state=select(states,item.status);state.setAttribute('aria-label','Request status for '+item.name);
+  const reply=make('a','Reply by email','btn secondary');
+  reply.href='mailto:'+encodeURIComponent(item.email).replace('%40','@')+'?subject='+encodeURIComponent('Nexora support · '+item.reference);
+  const details=make('details'),editor=make('div',null,'editor');
+  details.append(make('summary',(item.priority||'Normal')+' priority · '+(item.assignee||'Unassigned')+' · Internal notes'),editor);
+  const priority=select(['Low','Normal','High','Urgent'],item.priority||'Normal');
+  priority.setAttribute('aria-label','Priority');editor.append(priority);
+  const assignee=control(editor,'Assigned to',item.assignee);
+  const note=control(editor,'Private note',item.note,'textarea',1500);
+  const update=control(editor,'Customer update · visible in Nexora AI tracking',item.update,'textarea',600);
+  const save=command('Save request',async()=>{
+    await request('enquiries',{id:item.id,status:state.value,priority:priority.value,assignee:assignee.value,note:note.value,update:update.value});
+    await refresh();say('Request status updated.');
+  },'');
+  save.disabled=true;state.onchange=editor.oninput=()=>save.disabled=false;
+  card.append(line(info,make('small',date(item.created))),make('p',item.message,'message'),details,
+    line(actions(make('strong',item.reference),command('Copy',async()=>{await navigator.clipboard.writeText(item.reference);say('Reference copied.')})),make('small',item.topic)),
+    line(make('small',item.updated?'Updated '+date(item.updated):'Received '+date(item.created)),actions(reply,state,save)));
+  return card;
+}
+function metrics(){
+  const total=Object.values(counts).reduce((a,b)=>a+b,0);
+  el('metrics').replaceChildren();
+  for(const [title,n,tab,filter] of [
+    ['Companies',companies.length,'Companies'],['Active companies',companies.filter(c=>!Number(c.blocked)).length,'Companies','Active'],
+    ['New requests',counts.New||0,'Requests','New'],['All requests',total,'Requests']
+  ]){
+    const b=command(title,()=>openTab(tab,filter),'card');b.append(make('strong',n));el('metrics').append(b);
+  }
+}
+function openTab(name,filter){
+  current=name;el('query').value='';
+  const options=current==='Requests'?['All statuses',...states]:['All companies','Active','Suspended'];
+  el('filter').replaceChildren(...options.map(s=>new Option(s,s)));
+  if(filter)el('filter').value=filter;
+  clearTimeout(timer);
+  el('query').parentElement.hidden=['Analytics','Website'].includes(current);
+  el('filter').hidden=['Activity','Security'].includes(current);
+  el('query').placeholder=current==='Requests'?'Search reference, message, topic or email':current==='Activity'?'Search action or email':'Find a business by name or email';
+  el('tabs').replaceChildren();
+  for(const title of tabs){
+    const b=command(title,()=>openTab(title),'');b.setAttribute('aria-current',String(title===name));el('tabs').append(b);
+  }
+  el('heading').textContent=name==='Requests'?'Enquiry inbox':name;
+  return draw();
+}
+async function draw(append=false){
+  const id=++generation,q=el('query').value.toLowerCase().trim(),filter=el('filter').selectedIndex>0?el('filter').value:'';
+  const list=el('list'),older=el('older');
+  if(!append){list.replaceChildren();el('count').textContent='Loading…';older.hidden=true}
+  if(current==='Backups'){
+    const info=await request('backup-status');if(id!==generation)return;
+    const card=make('article');card.append(make('h3','Encrypted archive: '+info.state),make('p','Off-site storage: '+info.remote),make('small',info.lastVerified?'Last verified restore: '+new Date(info.lastVerified).toLocaleString():'No verified run this session.'));list.append(card);
+  }
+  if(['Analytics','Website'].includes(current)){
+    const data=await request(current==='Analytics'?'analytics':'site');
+    if(id!==generation)return;
+    el('count').textContent='';
+    return current==='Analytics'?analytics(data):website(data);
+  }else if(current==='Security'){
+    const rows=await request('security');if(id!==generation)return;
+    for(const r of rows)if((r.email+' '+r.event).toLowerCase().includes(q)){
+      const card=make('article');card.append(line(tag(r.event),make('small',date(r.created))),make('strong',r.email));list.append(card);
+    }
+  }else if(current==='Requests'){
+    const offset=append?list.childElementCount:0;
+    const rows=await request('enquiries?'+new URLSearchParams({offset,q,status:filter}));
+    if(id!==generation)return;
+    for(const item of rows)list.append(ticket(item));
+    older.hidden=rows.length!==25;
+  }else if(current==='Activity'){
+    const rows=await request('history');if(id!==generation)return;
+    for(const r of rows)if((r.operation+' '+r.email).toLowerCase().includes(q)){
+      const card=make('article');card.append(line(make('strong',r.operation),make('small',date(r.created))),make('small',r.email));list.append(card);
+    }
+  }else{
+    for(const row of companies){
+      if(filter&&(filter==='Suspended')!==!!Number(row.blocked))continue;
+      if((row.name+' '+row.email).toLowerCase().includes(q))list.append(company(row));
+    }
+  }
+  el('count').textContent=(list.childElementCount-(current==='Backups'?1:0))+' shown'+(current==='Activity'?' · Latest 100':'');
+  if(!list.childElementCount)list.append(make('article',q||filter?'No matches. Try another search or filter.':'No '+current.toLowerCase()+' yet.'));
+}
+async function readCounts(){
+  const rows=await request('counts');
+  counts=Object.fromEntries(rows.map(r=>[r.status,Number(r.total)]));
+}
+async function refresh(initial=false){
+  const rows=await request('accounts');await readCounts();
+  companies=rows;authenticated=true;el('login').hidden=true;el('panel').hidden=el('logout').hidden=false;
+  el('stamp').textContent='Last refreshed · '+date(Date.now());metrics();say('');
+  if(initial)await openTab('Companies');else await draw();
+}
+el('login').onsubmit=e=>{
+  e.preventDefault();run(async()=>{
+    await request('login',Object.fromEntries(new FormData(e.target)));e.target.reset();await refresh(true);
+  },e.target.querySelector('button'));
+};
+el('logout').onclick=()=>run(async()=>{await request('logout',{});lock();say('Signed out.')});
+el('refresh').onclick=()=>run(()=>refresh(),el('refresh'));
+el('older').onclick=()=>run(()=>draw(true),el('older'));
+el('query').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>run(()=>draw()),200)};
+el('filter').onchange=()=>run(()=>draw());
+setInterval(async()=>{
+  if(!authenticated||document.hidden)return;
+  const before=counts.New||0;
+  try{
+    await readCounts();if(!authenticated)return;metrics();
+    if(counts.New>before)say('New request received. Open Requests or refresh the inbox.');
+  }catch(e){say(e.message)}
+},30000);
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+refresh(true).catch(e=>{lock();say(e.message.includes('Sign in as a platform administrator')?'':e.message)});
+</script></body></html>
+
